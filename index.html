@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080914">
+  <meta name="description" content="MovieChan is a global space for movie lovers. Discover films and share your reviews.">
+  <title>MovieChan — Cinema without boundaries</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://image.tmdb.org">
+  <link rel="preconnect" href="https://api.themoviedb.org">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/movies.js"></script>
+  <script defer src="js/reviews.js"></script>
+  <script defer src="js/translation.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-blue"></div><div class="ambient ambient-pink"></div><div class="ambient ambient-purple"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="MovieChan home"><span class="brand-mark">M</span><span>Movie<span class="brand-accent">Chan</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#home">Discover</a>
+      <a class="nav-link" href="#reviews">Reviews</a>
+      <a class="nav-link" href="#genres">Genres</a>
+    </nav>
+    <button class="icon-button mobile-search" id="mobileSearch" aria-label="Search movies">⌕</button>
+    <a class="write-link" href="#reviews">Share a review <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> A GLOBAL SPACE FOR MOVIE LOVERS</div>
+        <h1>Every movie has a story.<br><span>Every viewer has a voice.</span></h1>
+        <p>Discover cinema from around the world. Find your next favourite film, then tell the world what you thought.</p>
+        <form class="search-box" id="searchForm">
+          <span class="search-icon">⌕</span>
+          <input id="movieSearch" type="search" placeholder="Search movies, titles, years..." autocomplete="off" aria-label="Search movies">
+          <button type="submit">Search <span>↗</span></button>
+        </form>
+        <div class="hero-meta"><span>✦ No account needed</span><span>✦ Real voices, worldwide</span></div>
+      </div>
+      <div class="hero-art" aria-label="Featured film posters">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="poster poster-back"><img id="heroPosterBack" alt="" src="https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg"></div>
+        <div class="poster poster-front"><img id="heroPosterFront" alt="" src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"></div>
+        <div class="floating-note"><span class="note-star">✦</span><div><b>Stories connect us.</b><small>One review at a time.</small></div></div>
+        <div class="hero-glow"></div>
+      </div>
+    </section>
+
+    <section class="section" id="trending">
+      <div class="section-heading"><div><div class="eyebrow">WHAT'S GETTING ATTENTION</div><h2>Trending <span>now</span></h2></div><a href="#all-movies" class="text-link">Explore all movies ↗</a></div>
+      <div class="movie-grid" id="trendingGrid"><div class="loading-state">Finding films worth talking about<span class="loading-dots">...</span></div></div>
+    </section>
+
+    <section class="genre-section section" id="genres">
+      <div class="section-heading"><div><div class="eyebrow">FOLLOW YOUR MOOD</div><h2>Explore by <span>genre</span></h2></div></div>
+      <div class="genre-list" id="genreList"><span class="muted">Loading genres...</span></div>
+    </section>
+
+    <section class="section" id="all-movies">
+      <div class="section-heading"><div><div class="eyebrow">A WORLD OF STORIES</div><h2>Discover <span>movies</span></h2></div>
+        <div class="filter-wrap"><select id="sortMovies" aria-label="Sort movies"><option value="popular">Popular</option><option value="top_rated">Top rated</option><option value="now_playing">Now playing</option><option value="upcoming">Upcoming</option></select></div>
+      </div>
+      <div class="movie-grid" id="discoverGrid"><div class="loading-state">Loading the movie universe...</div></div>
+      <button class="outline-button load-more" id="loadMore">Load more movies <span>＋</span></button>
+    </section>
+
+    <section class="review-banner section" id="reviews">
+      <div class="banner-glow"></div>
+      <div><div class="eyebrow">YOUR TAKE MATTERS</div><h2>Watched something<br><span>unforgettable?</span></h2><p>Good, bad, confusing, brilliant. Every perspective belongs here.</p></div>
+      <a class="primary-button" href="#reviewComposer">Write a review <span>↗</span></a>
+    </section>
+
+    <section class="section latest-section">
+      <div class="section-heading"><div><div class="eyebrow">FROM THE COMMUNITY</div><h2>Latest <span>reviews</span></h2></div><span class="live-label"><i></i> COMMUNITY FEED</span></div>
+      <div id="latestReviews" class="review-grid"><div class="empty-state">Community reviews will appear here.</div></div>
+    </section>
+
+    <section class="section composer-section" id="reviewComposer">
+      <div class="composer-intro"><div class="eyebrow">NO ACCOUNT. NO BARRIERS.</div><h2>Put your thoughts<br><span>into words.</span></h2><p>Choose a movie, write what you think, and publish under your name or anonymously.</p></div>
+      <form id="reviewForm" class="review-form">
+        <label>Movie title<input id="reviewMovie" required maxlength="140" placeholder="Which movie are you reviewing?"></label>
+        <div class="form-row">
+          <label>Your name <span class="optional">(optional)</span><input id="reviewName" maxlength="40" placeholder="Anonymous"></label>
+          <label class="check-label"><input type="checkbox" id="anonymousToggle"> Post anonymously</label>
+        </div>
+        <label>Review title<input id="reviewTitle" required maxlength="100" placeholder="Give your review a headline"></label>
+        <label>Your review<textarea id="reviewBody" required minlength="20" maxlength="4000" rows="6" placeholder="Tell us what you thought. Spoiler warning if needed..."></textarea></label>
+        <div class="form-foot"><span id="charCount">0 / 4000</span><button class="primary-button" type="submit" id="submitReview">Publish review <span>↗</span></button></div>
+        <input class="hp-field" type="text" id="websiteField" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="form-note" id="reviewStatus" aria-live="polite">By publishing, you agree to keep reviews respectful and relevant.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="./"><span class="brand-mark">M</span><span>Movie<span class="brand-accent">Chan</span></span></a><p>Every movie has a story. Every viewer has a voice.</p><div class="footer-bottom"><span>© <span id="year"></span> MovieChan</span><span>Made for people who love cinema.</span><a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">Movie data provided by TMDB</a></div></footer>
+
+  <dialog id="movieDialog" class="movie-dialog">
+    <button class="dialog-close" id="closeDialog" aria-label="Close">×</button>
+    <div id="movieDetails"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
